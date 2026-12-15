@@ -202,7 +202,7 @@ sum of the separate cost-saving results; the tests check it stays within 20% of 
 | `uncertainty.py` | Monte Carlo and tornado |
 | `app/streamlit_app.py` | Interface only, no modeling logic |
 
-The test suite (`bash scripts/test.sh`, 39 tests, run in CI on every push) checks each
+The test suite (`bash scripts/test.sh`, 40 tests, run in CI on every push) checks each
 equation against hand calculations (e.g. the $9,000 parking and $15,000 fee savings, the ADU
 ramp), checks economic logic (zero elasticity → no cost effect; more responsive builders → more
 homes; parking does not affect single-family-only states; results scale with state size), and
@@ -242,22 +242,33 @@ runs the app end to end.
 
 ## 6. Sensitivity Notes
 
-From the tornado analysis (central values, Wisconsin; see the app's *What matters most* tab):
+Wisconsin, central values (the app's *What matters most* tab shows this for every state).
+Five-year extra homes when one input moves from low to high:
 
-- **ADUs:** the post-reform ADU rate dominates. Halving it (0.10% → 0.05%) roughly halves the
-  effect; doubling it (→ 0.20%) roughly doubles it. The ramp-up speed matters next. The
-  builder-response parameter and the permit baseline do **not** affect ADUs.
-- **Parking:** cost per space and the share of spaces builders keep matter most. A cheap
-  surface-parking state ($8,000/space) sees less than half the central effect; a garage-heavy
-  state ($35,000/space) sees about 1.75×. Builder response scales the result proportionally.
-- **Fees:** builder response and the share of savings captured by landowners matter most;
-  these two together move the result by more than a factor of four between low and high.
-- **Ranking robustness:** the fee scenario exceeds the parking scenario across most of the
-  plausible range because it applies to every home, not only 2+ unit buildings. Whether ADUs
-  beat fees depends mainly on the ADU uptake rate versus the builder response. This is the
-  assumption policymakers should debate, and the app lets them test it directly.
+| Scenario (best estimate) | Input | Low → High input | Result |
+|---|---|---|---|
+| ADUs (+6,000) | ADU rate after reform | 0.05% → 0.20% | +2,500 → +13,000 |
+| | Share truly new | 0.7 → 1.0 | +4,900 → +7,000 |
+| | Ramp-up years | 1 → 4 | +6,600 → +4,700 |
+| Parking (+2,600) | Builder response | 0.5 → 3.0 | +900 → +5,400 |
+| | Cost per space | $8k → $35k | +1,000 → +4,800 |
+| | Spaces required / share kept | 1.0 → 2.0 / 0.8 → 0.6 | +1,700 → +3,600 |
+| Fees (+8,600) | Builder response | 0.5 → 3.0 | +2,800 → +17,800 |
+| | Share of saving reaching builders | 0.25 → 1.0 | +3,400 → +14,900 |
+| | Development cost multipliers | high → low | +7,800 → +9,800 |
+| All | Baseline permit level | 21,072 → 25,569 /yr | moves parking and fees by about ±10%; ADUs not at all |
 
----
+- **ADUs:** the post-reform ADU rate dominates; builder response and the permit baseline do
+  **not** affect ADUs at all.
+- **Parking:** builder response and cost per space dominate. A cheap surface-parking state sees
+  less than half the central effect; a garage-heavy one about 1.8×.
+- **Fees:** builder response and landowner capture each move the result by a factor of 4–6.
+  These two are the most important uncertainties in the whole model.
+- **Ranking robustness (2,000 joint simulations):** fees > parking in 100% of runs; ADUs >
+  parking in 92%; fees > ADUs in 73%. The top two can swap places under plausible assumptions.
+- **Across states:** ADUs rank first in 15 of 51 states, typically slower-building states with
+  many existing houses (e.g. Rhode Island, Illinois, Michigan); fees rank first in fast-building
+  states (e.g. Florida, North Carolina, Utah).
 
 ## 7. Intended Users and Appropriate Use Cases
 

@@ -1,0 +1,5 @@
+Survey,FIPS,Region,Division,State,,1-unit,,,2-units,,,3-4 units,,,5+ units,,,1-unit rep,,,2-units rep,,,3-4 units rep       ,,,5+ units rep
+Date,State,Code,Code,Name,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,      Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,      Bldgs,Units,Value,Bldgs,Units,Value
+ 
+202499,01,3,6,Alabama,17423,17423,4858585,106,212,42339,40,141,30859,107,2949,464105,14914,14914,4234492,87,174,29379,31,111,26864,73,2573,400316
+202499,55,2,3,Wisconsin,12879,12879,5165407,777,1554,327632,17,67,24174,301,9326,1335326,11990,11990,4874398,646,1292,277328,17,67,24174,269,8749,1240564

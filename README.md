@@ -8,7 +8,7 @@ parcel or zoning data get the same quality of estimate. The showcase state is **
 
 Built by team **CAPPies Girls** for the Housing Data and Technology Innovation Challenge.
 
-**Repository:** https://github.com/gmedranotorres/housing-reform-simulator · **Live app:** _[link added after deployment]_ · **Demo video:** _[link]_
+**Repository:** https://github.com/gmedranotorres/housing-reform-simulator · **Live app:** https://wisconsin-housing-reform.streamlit.app/ · **Demo video:** _[link]_
 
 ## What this tool does
 
@@ -31,7 +31,7 @@ Requires **Python 3.11+** (tested on 3.13) and bash (macOS/Linux; on Windows use
 | ----- | ------- | ----- |
 | Setup | `bash scripts/setup.sh` | Creates `.venv/` and installs pinned dependencies |
 | Run   | `bash scripts/run.sh` | Opens the app at http://localhost:8501 |
-| Test  | `bash scripts/test.sh` | 39 automated tests, offline, ~5 seconds |
+| Test  | `bash scripts/test.sh` | 40 automated tests, offline, ~5 seconds |
 | Data (optional) | `bash scripts/fetch_data.sh` | Re-downloads Census data; needs a free key in `.env` |
 
 The app works right after Setup: the cleaned data (about 10 KB) is committed in

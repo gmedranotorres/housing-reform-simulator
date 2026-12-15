@@ -90,3 +90,12 @@ def test_unknown_state_raises(tables):
 
 def test_available_states(tables):
     assert available_states(*tables) == ["Alphastate", "Betastate"]
+
+
+def test_parse_bps_real_census_layout():
+    """Header and a Wisconsin row copied from the real 2024 Census file
+    (no blank column after the state name)."""
+    df = parse_bps_state_file((FIXTURES / "bps_real_format.txt").read_text(), 2024)
+    assert list(df["state_name"]) == ["Alabama", "Wisconsin"]
+    wi = df.set_index("state_name").loc["Wisconsin"]
+    assert (wi["units_1"], wi["units_2"], wi["units_3_4"], wi["units_5_plus"]) == (12879, 1554, 67, 9326)

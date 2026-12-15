@@ -40,7 +40,7 @@ st.set_page_config(page_title="Housing Reform Simulator", page_icon="🏠", layo
 def fmt(n: float) -> str:
     """Round to a sensible precision so results don't look falsely exact."""
     n = float(n)
-    if abs(n) >= 10_000:
+    if abs(n) >= 100_000:
         return f"{round(n, -3):,.0f}"
     if abs(n) >= 1_000:
         return f"{round(n, -2):,.0f}"
