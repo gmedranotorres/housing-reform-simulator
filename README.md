@@ -78,4 +78,4 @@ extend the tool safely. All dependencies are permissively licensed (see [Disclos
 
 ## Team
 
-Team CAPPies Girls: Gabriela Medrano Torres, Marcy, and team members. All contributors agree to the license and the Challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).
+**Team CAPPies Girls:** Carly Bouts (Team Leader), Gabriela Medrano Torres, Marcy Castro Livano. All contributors agree to the license and the Challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).

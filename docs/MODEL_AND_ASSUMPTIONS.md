@@ -1,6 +1,6 @@
 # Model & Assumptions Overview
 
-**Project:** State Housing Reform Simulator (team CAPPies Girls)
+**Project:** State Housing Reform Simulator · **Team CAPPies Girls:** Carly Bouts (Team Leader), Gabriela Medrano Torres, Marcy Castro Livano
 **Showcase state:** Wisconsin. The tool runs for all 50 states and DC.
 **Code:** `src/housing_sim/` · **All assumptions:** `config/assumptions.yaml` · **App:** `app/streamlit_app.py`
 

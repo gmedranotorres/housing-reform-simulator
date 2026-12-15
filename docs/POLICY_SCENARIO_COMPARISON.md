@@ -1,6 +1,6 @@
 # Policy Scenario Comparison: Wisconsin
 
-*Team CAPPies Girls · State Housing Reform Simulator · results for 2026–2030*
+*Team CAPPies Girls (Carly Bouts, Gabriela Medrano Torres, Marcy Castro Livano) · State Housing Reform Simulator · results for 2026–2030*
 
 ## The bottom line
 
