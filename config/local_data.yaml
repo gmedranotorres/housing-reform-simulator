@@ -1,0 +1,18 @@
+# Local GIS data availability for the states on the Challenge's Official Data
+# List (Housing Data and Innovation Technology Challenge Official Data List).
+# The simulator does NOT need any of this — it runs on national Census data
+# for every state. This table is shown in the app so users can see how much
+# richer local data they could add for their state.
+#
+# Values: "statewide", "partial", "by request", "none"
+Arizona:        {parcels: partial,    zoning: partial,  land_use: partial,  portal: "AZGeo (searchable by county)"}
+Connecticut:    {parcels: statewide,  zoning: statewide, land_use: none,    portal: "CT Open Data — CAMA and Parcel Layer"}
+Hawaii:         {parcels: statewide,  zoning: partial,  land_use: partial,  portal: "Hawaii Statewide GIS Program"}
+New Hampshire:  {parcels: partial,    zoning: none,     land_use: none,     portal: "NH GRANIT"}
+Oregon:         {parcels: partial,    zoning: partial,  land_use: none,     portal: "RLIS Discovery; Oregon GEOHub"}
+Pennsylvania:   {parcels: partial,    zoning: partial,  land_use: partial,  portal: "Pennsylvania Spatial Data Access"}
+Rhode Island:   {parcels: none,       zoning: none,     land_use: partial,  portal: "RIGIS"}
+Tennessee:      {parcels: by request, zoning: by request, land_use: by request, portal: "TN Comptroller request form"}
+Utah:           {parcels: statewide,  zoning: none,     land_use: none,     portal: "Utah Geospatial Resource Center"}
+Virginia:       {parcels: partial,    zoning: partial,  land_use: partial,  portal: "Virginia GIS Clearinghouse"}
+Wisconsin:      {parcels: statewide,  zoning: partial,  land_use: statewide, portal: "Wisconsin State Cartographer's Office; WI DNR"}

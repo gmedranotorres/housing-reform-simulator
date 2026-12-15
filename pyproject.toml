@@ -1,0 +1,10 @@
+[project]
+name = "housing-sim"
+version = "1.0.0"
+description = "State housing reform simulator: ADUs, parking minimums, development fees (team Marcy)"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

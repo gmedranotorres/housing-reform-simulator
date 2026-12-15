@@ -1,0 +1,219 @@
+# =============================================================================
+# Model assumptions — the ONLY place parameter values live.
+#
+# Every number the model uses that does not come from Census data is listed
+# here with a low / central / high value, a plain-language explanation, and a
+# source. The code in src/housing_sim/ reads this file; it contains no
+# hard-coded parameter values. To test a different belief, edit this file (or
+# move the sliders in the app) — no code changes needed.
+#
+# The "central" value is used for the headline estimate. The Monte Carlo
+# uncertainty run draws each parameter from a triangular distribution
+# (low, central, high). The tornado chart moves one parameter at a time from
+# low to high while holding the others at central.
+# =============================================================================
+
+horizon_years: 5          # Challenge rule: 5-year horizon
+start_year: 2026          # First projected year (year 1 of the policy)
+monte_carlo_draws: 2000
+random_seed: 20261216
+
+# Development fee scenario — fixed by the Challenge for comparability.
+fee_scenario:
+  fee_per_unit: 50000     # Challenge Handbook: assume $50,000/unit total fees
+  fee_cut_share: 0.5      # Challenge Handbook: cut all major fees by 50%
+
+parameters:
+
+  # ---------------------------------------------------------------- shared --
+  supply_elasticity:
+    label: "Builder response to a change in profitability"
+    plain: >
+      If building a home becomes 1% cheaper (all else equal), how many percent
+      more homes get built? Higher = builders respond more strongly.
+    low: 0.5
+    central: 1.5
+    high: 3.0
+    unit: "elasticity"
+    applies_to: [parking, fees]
+    source: >
+      Low: average tract-level unit supply elasticity of about 0.5
+      (Baum-Snow & Han, 2024, Journal of Political Economy). High: long-run elasticity
+      of 3.0 for U.S. housing investment (Topel & Rosen, 1988, Journal of
+      Political Economy). Central is between the two because 5 years is
+      longer than the short run but local zoning still limits the response.
+
+  tdc_multiplier_single_family:
+    label: "Cost to build a new single-family home (× state median home value)"
+    plain: >
+      Total development cost of a new single-family home (land, construction,
+      financing, fees) relative to the state's median existing home value.
+      New homes usually cost more than the typical existing home.
+    low: 1.0
+    central: 1.25
+    high: 1.5
+    unit: "× median home value"
+    applies_to: [parking, fees]
+    source: >
+      U.S. new-home prices run roughly 1.3–1.5× the ACS median value of
+      existing owner-occupied homes; NAHB's Cost of Constructing a Home survey
+      puts total development cost at roughly 85–90% of the new-home price.
+
+  tdc_multiplier_multifamily:
+    label: "Cost to build a new apartment or 2+ unit home (× state median home value)"
+    plain: >
+      Total development cost per unit in buildings with 2 or more homes,
+      relative to the state's median existing home value. Apartments are
+      smaller, so they cost less per unit than a new house.
+    low: 0.8
+    central: 1.0
+    high: 1.2
+    unit: "× median home value"
+    applies_to: [parking, fees]
+    source: >
+      Team assumption calibrated to typical U.S. per-unit multifamily
+      development costs (about $250k–$350k per unit in mid-cost markets)
+      relative to a U.S. median home value of about $300k. Treat as uncertain.
+
+  effect_first_year_share:
+    label: "Share of the cost-saving effect felt in year 1"
+    plain: >
+      Projects already in the pipeline do not change overnight. This is the
+      share of the full effect of the parking and fee scenarios that shows
+      up in the first year; years 2–5 get the full effect.
+    low: 0.25
+    central: 0.5
+    high: 0.75
+    unit: "share"
+    applies_to: [parking, fees]
+    source: >
+      Topel & Rosen (1988) find most of the long-run construction response
+      happens within one year; permits lag decisions by several months.
+
+  # ------------------------------------------------------------------ ADUs --
+  adu_rate_reform:
+    label: "ADUs built per year after reform (% of single-family homes)"
+    plain: >
+      Once the reform is fully in effect, the share of existing single-family
+      detached homes that add an ADU each year.
+    low: 0.05
+    central: 0.10
+    high: 0.20
+    unit: "% of single-family homes per year"
+    applies_to: [adu]
+    source: >
+      Pew Charitable Trusts (Oct 2026): U.S. cities with permissive ADU rules
+      outside California issued 26 ADU permits per 100,000 residents in 2025;
+      permissive cities including California issued 81. With about 24 detached
+      single-family homes per 100 U.S. residents, 26 per 100k ≈ 0.11% of
+      single-family homes per year and 81 per 100k ≈ 0.33%. A statewide law
+      also reaches rural areas where demand is lower, so the high value is set
+      below the California level.
+
+  adu_rate_current:
+    label: "ADUs built per year under current rules (% of single-family homes)"
+    plain: >
+      ADUs already happen in a few cities with their own ordinances. This is
+      the baseline rate the reform builds on top of.
+    low: 0.005
+    central: 0.015
+    high: 0.03
+    unit: "% of single-family homes per year"
+    applies_to: [adu]
+    source: >
+      Pew (Oct 2026): cities with restrictive ordinances issue about a third of
+      the permissive rate outside California (≈ 8 per 100k ≈ 0.03%); cities
+      with no ordinance issue far fewer (≈ 1 per 100k). Wisconsin has a mix,
+      so the central value sits between.
+
+  adu_ramp_years:
+    label: "Years for ADU building to reach its full pace"
+    plain: >
+      Homeowners, lenders and builders need time to learn a new option.
+      ADU numbers rise in a straight line until they reach full pace.
+    low: 1
+    central: 2
+    high: 4
+    unit: "years"
+    applies_to: [adu]
+    source: >
+      Pew (Oct 2026) notes increases often appear within a year of a rule
+      change; Boise's ADU permits rose about fivefold over six years.
+
+  adu_net_new_share:
+    label: "Share of ADUs that are truly new homes"
+    plain: >
+      Some ADU permits legalize units that already existed, or replace other
+      construction. Only truly new homes count.
+    low: 0.7
+    central: 0.85
+    high: 1.0
+    unit: "share"
+    applies_to: [adu]
+    source: >
+      Team assumption. California's 2017 reforms coincided with legalization
+      of existing unpermitted units; we discount ADU permits accordingly.
+
+  # --------------------------------------------------------------- parking --
+  parking_min_per_unit:
+    label: "Current minimum parking spaces per new home (2+ unit buildings)"
+    plain: >
+      Typical number of off-street spaces local zoning requires for each new
+      home in buildings with 2 or more homes.
+    low: 1.0
+    central: 1.5
+    high: 2.0
+    unit: "spaces per home"
+    applies_to: [parking]
+    source: >
+      Common U.S. suburban and small-city requirements are 1–2 spaces per
+      unit; Gabbe, Pierce & Clowers (2020) note nearly all Seattle projects
+      had fewer than 2 spaces per unit.
+
+  parking_retained_share:
+    label: "Share of spaces builders still build without a mandate"
+    plain: >
+      Without a requirement, builders still provide the parking their buyers
+      and renters will pay for. This is the share of the old requirement they
+      keep building.
+    low: 0.6
+    central: 0.7
+    high: 0.8
+    unit: "share"
+    applies_to: [parking]
+    source: >
+      Seattle: developers built about 40% fewer spaces than the old minimums
+      required (Gabbe, Pierce & Clowers, 2020, Land Use Policy) → 0.6.
+      Buffalo: about 20% fewer (Sightline Institute, 2023) → 0.8.
+
+  parking_cost_per_space:
+    label: "Cost of one parking space"
+    plain: >
+      Average cost of building one off-street space, mixing cheaper surface
+      lots and expensive garages.
+    low: 8000
+    central: 20000
+    high: 35000
+    unit: "$ per space"
+    applies_to: [parking]
+    source: >
+      WGI Parking Structure Cost Outlook 2026: median structured space
+      $33,300. Surface spaces typically cost under $10,000 including land in
+      lower-cost markets. Wisconsin projects use a mix of both.
+
+  # ------------------------------------------------------------------ fees --
+  fee_savings_passthrough:
+    label: "Share of fee savings that make projects more profitable"
+    plain: >
+      When fees fall, part of the saving can be captured by landowners
+      through higher land prices instead of making projects more profitable.
+      This is the share that actually improves builders' margins.
+    low: 0.25
+    central: 0.6
+    high: 1.0
+    unit: "share"
+    applies_to: [fees]
+    source: >
+      Ihlanfeldt & Shaughnessy (2004, Regional Science and Urban Economics)
+      find impact fees are partly capitalized into lower land prices, so a fee
+      cut is partly captured by landowners. 1.0 = no capitalization.
