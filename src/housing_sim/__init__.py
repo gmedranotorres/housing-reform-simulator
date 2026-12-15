@@ -1,4 +1,4 @@
-"""State housing reform simulator (team Marcy).
+"""State housing reform simulator (team CAPPies Girls).
 
 Estimates how three state-level reforms change new housing production over
 five years relative to a no-change baseline:

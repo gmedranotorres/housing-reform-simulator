@@ -6,7 +6,7 @@ a range* for each reform, shows what drives the difference, and lets you change 
 assumption. It runs for **any U.S. state** using only national Census data, so states without
 parcel or zoning data get the same quality of estimate. The showcase state is **Wisconsin**.
 
-Built by team **Marcy** for the Housing Data and Technology Innovation Challenge.
+Built by team **CAPPies Girls** for the Housing Data and Technology Innovation Challenge.
 
 **Repository:** https://github.com/gmedranotorres/housing-reform-simulator · **Live app:** _[link added after deployment]_ · **Demo video:** _[link]_
 
@@ -78,4 +78,4 @@ extend the tool safely. All dependencies are permissively licensed (see [Disclos
 
 ## Team
 
-Team Marcy: Gabriela Medrano Torres, Marcy, and team members. All contributors agree to the license and the Challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).
+Team CAPPies Girls: Gabriela Medrano Torres, Marcy, and team members. All contributors agree to the license and the Challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).
