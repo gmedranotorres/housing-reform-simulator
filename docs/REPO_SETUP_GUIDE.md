@@ -27,7 +27,7 @@ If a secret is ever detected, rotate (invalidate) it immediately — removing it
 
 Default setup requires no workflow file and covers the common languages. If you need to customize it, use the advanced workflow at `.github/workflows/codeql.yml` instead and delete the default setup.
 
-If your language is not supported by CodeQL (for example, R or Julia), you cannot use it — rely on secret scanning, Dependabot, and dependency review, and note this in `docs/DISCLOSURES.md`.
+If your language is not supported by CodeQL (for example, R or Julia), you cannot use it — rely on secret scanning, Dependabot, and dependency review, and note this in `docs/DEPENDENCIES.md`.
 
 # 4. Confirm Dependabot alerts
 
@@ -48,7 +48,7 @@ You do not need a workflow to produce a software bill of materials. GitHub build
 - Go to **Insights → Dependency graph → Export SBOM** (SPDX JSON), or
 - Use the REST API: `GET /repos/{owner}/{repo}/dependency-graph/sbom`.
 
-Use this to complete the dependency table in `docs/DISCLOSURES.md`.
+Use this to complete the dependency table in `docs/DEPENDENCIES.md`.
 
 # Quick verification
 

@@ -12,7 +12,7 @@
 # python, ruby, swift (and others in preview). If your language is NOT
 # supported (e.g., R, Julia), you cannot use CodeQL — rely instead on secret
 # scanning, Dependabot alerts, and dependency review, and note this in
-# docs/DISCLOSURES.md.
+# docs/DEPENDENCIES.md.
 
 name: CodeQL
 

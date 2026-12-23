@@ -69,14 +69,14 @@ with `HOUSING_SIM_DATA_DIR=/path bash scripts/run.sh`.
 - [Model & Assumptions Overview](docs/MODEL_AND_ASSUMPTIONS.md): how the tool works and what it assumes
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md): Wisconsin results, ranking and drivers
 - [Data Provenance](docs/DATA_PROVENANCE.md): sources, licenses and cleaning steps
-- [Disclosures](docs/DISCLOSURES.md): AI tools, external services, dependency licenses
+- [Dependencies](docs/DEPENDENCIES.md): external services and dependency licenses
 - [Presentation Guide](docs/PRESENTATION_GUIDE.md) · [Repo Setup Guide](docs/REPO_SETUP_GUIDE.md)
 
 ## License
 
 Licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)), the Challenge's recommended
 license, chosen for its express patent grant so state agencies and others can adopt and
-extend the tool safely. All dependencies are permissively licensed (see [Disclosures](docs/DISCLOSURES.md)).
+extend the tool safely. All dependencies are permissively licensed (see [Dependencies](docs/DEPENDENCIES.md)).
 
 ## Team
 
