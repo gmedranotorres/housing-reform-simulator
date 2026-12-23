@@ -8,7 +8,9 @@ parcel or zoning data get the same quality of estimate. The showcase state is **
 
 Built by team **CAPPies Girls** for the Housing Data and Technology Innovation Challenge.
 
-**Repository:** https://github.com/gmedranotorres/housing-reform-simulator · **Live app:** https://wisconsin-housing-reform.streamlit.app/ · **Demo video:** _[link]_
+**Live app:** https://wisconsin-housing-reform.streamlit.app/
+
+![The simulator showing Wisconsin's extra homes from each reform, with likely ranges](docs/images/app.png)
 
 ## What this tool does
 
