@@ -70,7 +70,7 @@ with `HOUSING_SIM_DATA_DIR=/path bash scripts/run.sh`.
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md): Wisconsin results, ranking and drivers
 - [Data Provenance](docs/DATA_PROVENANCE.md): sources, licenses and cleaning steps
 - [Dependencies](docs/DEPENDENCIES.md): external services and dependency licenses
-- [Presentation Guide](docs/PRESENTATION_GUIDE.md) · [Repo Setup Guide](docs/REPO_SETUP_GUIDE.md)
+- [Repo Setup Guide](docs/REPO_SETUP_GUIDE.md)
 
 ## License
 
