@@ -5,4 +5,4 @@ numpy==2.5.5           # BSD-3-Clause
 plotly==7.2.0          # MIT
 pyyaml==6.0.5          # MIT
 requests==2.34.2       # Apache-2.0
-python-dotenv==1.2.4   # BSD-3-Clause
+python-dotenv==1.2.5   # BSD-3-Clause
